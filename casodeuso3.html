@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document Upload Simulation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .document-view { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 20px; background-color: #f9f9f9; }
+        .upload-area { border: 2px dashed #ffc107; padding: 20px; border-radius: 8px; background-color: #fff8e6; text-align: center; margin-bottom: 20px; }
+        .doc-item { padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background-color: #fff; }
+        .doc-item:last-child { border-bottom: none; }
+        label, input, select, button { display: block; margin-bottom: 10px; padding: 8px; border-radius: 4px; border: 1px solid #ccc; width: 95%; box-sizing: border-box; }
+        input[type="file"] { border: none; padding: 0; margin: 0 auto 10px auto; width: auto; }
+        button { background-color: #ffc107; color: #333; cursor: pointer; border: none; }
+        h3 { color: #333; }
+        .file-icon { color: #6c757d; font-size: 1.2em; margin-right: 10px; }
+        .success { color: green; font-weight: bold; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Task 3: Upload New Medical Report</h2>
+
+    <div class="document-view">
+        <h3>Mom's Organized Documents</h3>
+        <div class="doc-item">
+            <div style="display: flex; align-items: center;">
+                <span class="file-icon">📄</span>
+                <div>
+                    <strong>Annual Blood Test Results (2024)</strong><br>
+                    <small>Category: Lab Reports | Date: Sep 15, 2024</small>
+                </div>
+            </div>
+            <button style="width: auto; background-color: #007bff; color: white; padding: 5px;">View</button>
+        </div>
+        <div id="new-document-display"></div>
+    </div>
+
+    <div class="upload-area">
+        <h4>Upload New Report/Note</h4>
+        <input type="file" id="file-upload" onchange="showUploadDetails(this.files[0])" accept=".pdf,.doc,.jpg,.png">
+        <p>Drag & Drop a file or click to select.</p>
+    </div>
+
+    <div style="border: 2px solid #6c757d; padding: 15px; border-radius: 8px; background-color: #f1f1f1; display: none;" id="upload-details">
+        <h3>File Details: <span id="file-name-display"></span></h3>
+        <label for="doc-name">Document Title:</label>
+        <input type="text" id="doc-name" value="Cardiology Follow-up Notes">
+
+        <label for="category">Category:</label>
+        <select id="category">
+            <option>Doctor's Notes</option>
+            <option>Lab Reports</option>
+            <option>Prescriptions</option>
+            <option>Imaging Scans (X-ray, MRI)</option>
+        </select>
+        
+        <label for="doc-date">Date of Document:</label>
+        <input type="date" id="doc-date" value="2025-10-22">
+
+        <button onclick="saveDocument()">Upload and Save</button>
+        <div id="save-success" class="success">✅ File successfully uploaded and organized!</div>
+    </div>
+
+    <script>
+        function showUploadDetails(file) {
+            if (file) {
+                const defaultTitle = file.name.replace(/\.(pdf|doc|jpg|png)$/i, '').substring(0, 30);
+                document.getElementById('file-name-display').textContent = file.name;
+                document.getElementById('doc-name').value = defaultTitle;
+                document.getElementById('upload-details').style.display = 'block';
+                document.getElementById('save-success').style.display = 'none';
+            }
+        }
+
+        function saveDocument() {
+            const title = document.getElementById('doc-name').value;
+            const category = document.getElementById('category').value;
+            const date = document.getElementById('doc-date').value;
+
+            // Simulate adding to the list (Step 5: View the added document)
+            const newDocHTML = `
+                <div class="doc-item" style="background-color: #e6f7ff; border-left: 5px solid #007bff; margin-top: 10px;">
+                    <div style="display: flex; align-items: center;">
+                        <span class="file-icon" style="color: #007bff;">⬆️</span>
+                        <div>
+                            <strong>NEW: ${title}</strong><br>
+                            <small>Category: **${category}** | Date: ${new Date(date).toLocaleDateString()}</small>
+                        </div>
+                    </div>
+                    <button style="width: auto; background-color: #007bff; color: white; padding: 5px;">View</button>
+                </div>
+            `;
+
+            document.getElementById('new-document-display').innerHTML = newDocHTML + document.getElementById('new-document-display').innerHTML;
+            document.getElementById('save-success').style.display = 'block';
+            document.getElementById('upload-details').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

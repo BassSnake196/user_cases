@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medication Reminder Simulation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .med-list-view { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 20px; background-color: #f9f9f9; }
+        .reminder-config { border: 2px solid #28a745; padding: 20px; border-radius: 8px; background-color: #e6ffe9; display: none; }
+        .med-item { padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background-color: #fff; margin-bottom: 5px; }
+        .med-item:last-child { border-bottom: none; }
+        label, input, select, button { display: block; margin-bottom: 10px; padding: 8px; border-radius: 4px; border: 1px solid #ccc; width: 95%; box-sizing: border-box; }
+        button { background-color: #28a745; color: white; cursor: pointer; border: none; }
+        h3 { color: #333; }
+        .pill-icon { color: #007bff; font-size: 1.5em; margin-right: 10px; }
+        .toggle-switch { width: 40px; height: 24px; background-color: #ccc; border-radius: 12px; position: relative; cursor: pointer; }
+        .toggle-switch.on { background-color: #28a745; }
+        .toggle-switch::before { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background-color: white; border-radius: 50%; transition: 0.3s; }
+        .toggle-switch.on::before { transform: translateX(16px); }
+        .time-slot { display: flex; align-items: center; margin-bottom: 10px; }
+        .time-slot input { width: 100px; margin-right: 10px; display: inline; }
+        .time-slot button { background-color: #dc3545; width: auto; padding: 5px 10px; }
+        .success { color: green; font-weight: bold; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Task 2: Configure Reminders for Metformin</h2>
+
+    <div class="med-list-view">
+        <h3>Mom's Current Medications</h3>
+        <div class="med-item" onclick="showReminderConfig('Metformin')">
+            <div style="display: flex; align-items: center;">
+                <span class="pill-icon">💊</span>
+                <div>
+                    <strong>Metformin 500mg</strong> (For Diabetes)<br>
+                    <small>Schedule: **2 times a day**</small>
+                </div>
+            </div>
+            <button style="width: auto; background-color: #ffc107; color: #333; padding: 5px;">Set Times</button>
+        </div>
+        <div class="med-item">
+            <div style="display: flex; align-items: center;">
+                <span class="pill-icon">💊</span>
+                <div>
+                    <strong>Lisinopril 10mg</strong> (For Blood Pressure)<br>
+                    <small>Schedule: Once Daily @ 8:00 AM</small>
+                </div>
+            </div>
+            <div class="toggle-switch on" title="Reminder is ON"></div>
+        </div>
+    </div>
+
+    <div class="reminder-config" id="reminder-config">
+        <h3>Configure Reminders for <span id="med-name">Metformin</span></h3>
+        <p>Set the times you want to receive a notification.</p>
+
+        <div id="time-slots">
+            <div class="time-slot">
+                <input type="time" value="08:00">
+                <label> (Breakfast Dose)</label>
+            </div>
+            <div class="time-slot">
+                <input type="time" value="18:30">
+                <label> (Dinner Dose)</label>
+            </div>
+        </div>
+        <button style="background-color: #6c757d; width: auto; margin-right: 10px;">+ Add Time Slot</button>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px;">
+            <strong>Activate Daily Reminder:</strong>
+            <div class="toggle-switch" id="reminder-toggle" onclick="toggleReminder()"></div>
+        </div>
+
+        <button style="margin-top: 20px;" onclick="saveReminders()">Save and Activate</button>
+        <div id="save-success" class="success">✅ Reminder successfully activated for 8:00 AM and 6:30 PM!</div>
+    </div>
+
+    <script>
+        function showReminderConfig(medName) {
+            document.getElementById('med-name').textContent = medName;
+            document.getElementById('reminder-config').style.display = 'block';
+            document.getElementById('reminder-toggle').classList.remove('on'); // Reset toggle
+            document.getElementById('save-success').style.display = 'none';
+        }
+
+        function toggleReminder() {
+            document.getElementById('reminder-toggle').classList.toggle('on');
+        }
+
+        function saveReminders() {
+            // Check if the toggle is 'on'
+            if (document.getElementById('reminder-toggle').classList.contains('on')) {
+                // Simulate successful save
+                document.getElementById('save-success').style.display = 'block';
+                document.getElementById('reminder-config').style.display = 'none';
+
+                // Simulate update on the list (Metformin now shows ON)
+                const metforminItem = document.querySelector('.med-item:first-child');
+                metforminItem.innerHTML = `
+                    <div style="display: flex; align-items: center;">
+                        <span class="pill-icon" style="color: #28a745;">✅</span>
+                        <div>
+                            <strong>Metformin 500mg</strong> (For Diabetes)<br>
+                            <small>Schedule: **2 times a day @ 8:00 AM, 6:30 PM**</small>
+                        </div>
+                    </div>
+                    <div class="toggle-switch on" title="Reminder is ON"></div>
+                `;
+                metforminItem.onclick = null; // Disable re-click for this demo
+            } else {
+                alert("Please activate the reminder before saving.");
+            }
+        }
+    </script>
+</body>
+</html>
